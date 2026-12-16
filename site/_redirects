@@ -1,0 +1,10 @@
+/product /products 301
+/product.html /products 301
+/infrastructure /operations 301
+/infrastructure.html /operations 301
+/about.html /about 301
+/contact.html /contact 301
+/exports /products 301
+/imports/copper /products/copper-scrap?trade=supply 301
+/imports/cottonseed-products /products?q=cottonseed 301
+/imports /products 301
