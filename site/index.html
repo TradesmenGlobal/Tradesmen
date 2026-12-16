@@ -17,7 +17,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="utility">
     <div class="wrap utility-inner">
-      <span><span class="dot"></span> Indore, Madhya Pradesh, India</span>
+      <span class="desk-time"><span class="dot"></span>Indore, India <time id="indore-time"></time></span>
       <a href="tel:+919926866177">+91 99268 66177</a>
     </div>
   </div>
@@ -30,84 +30,107 @@
         <a href="/operations">Operations</a>
         <a href="/about">About</a>
         <a href="/credentials">Credentials</a>
-        <a class="button small dark" href="/contact">Contact <span aria-hidden="true">↗</span></a>
+        <a class="button small dark" href="/contact">Contact <span aria-hidden="true">↗︎</span></a>
       </nav>
     </div>
   </header>
   <main id="main" tabindex="-1"><section class="hero" aria-label="Tradesmen Global">
-    <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-source="/assets/homepage-video.mp4"></video>
     <div class="wrap hero-inner">
-      <p class="eyebrow">International commodity trading</p>
-      <h1>We source for India.<br><span>We export from India.</span></h1>
-      <p class="intro">From our trade desk in Indore, we buy commodities for the Indian market and supply Indian agricultural products to overseas buyers.</p>
-      <div class="actions"><a class="button " href="/products">Browse products <span aria-hidden="true">↗</span></a><a class="button ghost" href="/contact">Contact the trade desk <span aria-hidden="true">↗</span></a></div>
-      <div class="hero-media">
-        <span class="photo-note">Illustrative port photograph</span>
-        <button class="motion-control" type="button">Play video</button>
+      <div class="hero-copy">
+        <p class="eyebrow">International commodity trading</p>
+        <h1>We source for India.<br><span>We export from India.</span></h1>
+        <p class="intro">Based in Indore, we source commodities for the Indian market and supply Indian agricultural products to buyers overseas.</p>
+        <div class="actions"><a class="button " href="/products">Browse products <span aria-hidden="true">↗︎</span></a><a class="text-link" href="/contact">Contact the trade desk <span aria-hidden="true">↗︎</span></a></div>
       </div>
+      <figure class="hero-visual">
+        <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-source="/assets/homepage-video.mp4"></video>
+        <figcaption class="hero-media">
+          <span class="photo-note">Illustrative port photograph</span>
+          <button class="motion-control" type="button">Play video</button>
+        </figcaption>
+      </figure>
     </div>
   </section>
-  <div class="trade-bar"><div class="wrap">
-    <div class="trade-bit"><span class="symbol" aria-hidden="true">◎</span><div><strong>Indore trade desk</strong><small>Established 2010</small></div></div>
-    <div class="trade-bit"><span class="symbol" aria-hidden="true">↙</span><div><strong>Imports into India</strong><small>Supplier enquiries</small></div></div>
-    <div class="trade-bit"><span class="symbol" aria-hidden="true">↗</span><div><strong>Exports from India</strong><small>FOB and CIF quotations</small></div></div>
-  </div></div>
+  <section class="wrap finder" aria-label="Find a product">
+    <div class="finder-row">
+      <div class="finder-field">
+        <span class="magnifier" aria-hidden="true"></span>
+        <input id="find-product" type="search" autocomplete="off" aria-label="Search products" placeholder="Search all 80 products" aria-controls="finder-results">
+        <a class="finder-go" href="/products" aria-label="View search results">→</a>
+      </div>
+      <div class="shortcuts"><a href="/products?group=Rice">Rice</a><a href="/products?group=Coffee">Coffee</a><a href="/products?group=Spices">Spices</a><a href="/products?group=Metals">Metals</a></div>
+    </div>
+    <div class="finder-results" id="finder-results" hidden>
+      <p role="status"></p>
+      <div class="matches"></div>
+      <a class="text-link" href="/products">See all results <span aria-hidden="true">↗︎</span></a>
+    </div>
+  </section>
   <section class="section featured-products" aria-labelledby="featured-title"><div class="wrap">
-    <div class="heading-row"><h2 id="featured-title">Featured products</h2><a class="text-link" href="/products">View all products <span aria-hidden="true">↗</span></a></div>
-    <div class="featured-controls" role="group" aria-label="Featured product controls">
-      <button type="button" data-rotation aria-controls="featured-track">Pause rotation</button>
-      <button type="button" data-step="-1" aria-label="Previous product" aria-controls="featured-track">←</button>
-      <button type="button" data-step="1" aria-label="Next product" aria-controls="featured-track">→</button>
+    <div class="heading-row">
+      <h2 id="featured-title">Featured products</h2>
+      <div class="featured-tools">
+        <a class="text-link" href="/products">View all products <span aria-hidden="true">↗︎</span></a>
+        <div class="featured-controls" role="group" aria-label="Featured product controls">
+          <button type="button" data-rotation aria-controls="featured-track" aria-label="Pause rotation"></button>
+          <button type="button" data-step="-1" aria-label="Previous product" aria-controls="featured-track">←</button>
+          <button type="button" data-step="1" aria-label="Next product" aria-controls="featured-track">→</button>
+        </div>
+      </div>
     </div>
     <ul class="featured-track" id="featured-track">
       <li class="featured-card"><a href="/products/1121-steam-basmati-rice">
-          <img src="/assets/products/1a915164b973.webp" alt="" loading="lazy" decoding="async" width="480" height="360">
-          <span>1121 steam Basmati rice <span aria-hidden="true">↗</span></span>
+          <div class="featured-photo"><img src="/assets/products/1a915164b973.webp" alt="" loading="lazy" decoding="async" width="480" height="360"></div>
+          <span>1121 steam Basmati rice <span aria-hidden="true">↗︎</span></span>
         </a></li><li class="featured-card"><a href="/products/coffee">
-          <img src="/assets/products/coffee.webp" alt="" loading="lazy" decoding="async" width="480" height="360">
-          <span>Coffee <span aria-hidden="true">↗</span></span>
+          <div class="featured-photo"><img src="/assets/products/coffee.webp" alt="" loading="lazy" decoding="async" width="480" height="360"></div>
+          <span>Coffee <span aria-hidden="true">↗︎</span></span>
         </a></li><li class="featured-card"><a href="/products/sesame-seeds">
-          <img src="/assets/products/sesame-seeds.webp" alt="" loading="lazy" decoding="async" width="480" height="360">
-          <span>Sesame seeds <span aria-hidden="true">↗</span></span>
+          <div class="featured-photo"><img src="/assets/products/sesame-seeds.webp" alt="" loading="lazy" decoding="async" width="480" height="360"></div>
+          <span>Sesame seeds <span aria-hidden="true">↗︎</span></span>
         </a></li><li class="featured-card"><a href="/products/black-pepper">
-          <img src="/assets/products/11682a2ef807.webp" alt="" loading="lazy" decoding="async" width="480" height="360">
-          <span>Black pepper <span aria-hidden="true">↗</span></span>
+          <div class="featured-photo"><img src="/assets/products/11682a2ef807.webp" alt="" loading="lazy" decoding="async" width="480" height="360"></div>
+          <span>Black pepper <span aria-hidden="true">↗︎</span></span>
         </a></li><li class="featured-card"><a href="/products/cottonseed-hulls">
-          <img src="/assets/products/cottonseed-hulls.webp" alt="" loading="lazy" decoding="async" width="480" height="360">
-          <span>Cottonseed hulls <span aria-hidden="true">↗</span></span>
+          <div class="featured-photo"><img src="/assets/products/cottonseed-hulls.webp" alt="" loading="lazy" decoding="async" width="480" height="360"></div>
+          <span>Cottonseed hulls <span aria-hidden="true">↗︎</span></span>
         </a></li><li class="featured-card"><a href="/products/copper-scrap">
-          <img src="/assets/copper.webp" alt="" loading="lazy" decoding="async" width="480" height="360">
-          <span>Copper scrap <span aria-hidden="true">↗</span></span>
+          <div class="featured-photo"><img src="/assets/copper.webp" alt="" loading="lazy" decoding="async" width="480" height="360"></div>
+          <span>Copper scrap <span aria-hidden="true">↗︎</span></span>
         </a></li>
     </ul>
   </div></section>
   <section class="section"><div class="wrap">
-    <div class="heading-row"><div><p class="eyebrow">For suppliers</p><h2>What we’re looking to buy</h2></div><a class="text-link" href="/products">Browse products <span aria-hidden="true">↗</span></a></div>
+    <div class="heading-row"><div><p class="eyebrow">For suppliers</p><h2>What we’re looking to buy</h2></div><a class="text-link" href="/products">Browse products <span aria-hidden="true">↗︎</span></a></div>
     <div class="grid-2">
-    <article class="card"><img class="card-photo" src="/assets/hulls.webp" alt="Cottonseed products" loading="lazy" width="960" height="350">
-      <div class="card-body"><h3>Cottonseed products</h3><p>We’re seeking cottonseed hulls and cottonseed oil cake for shipment to India.</p>
-        <div class="actions"><a class="text-link" href="/products/cottonseed-hulls">Cottonseed hulls <span aria-hidden="true">↗</span></a><a class="text-link" href="/products/cottonseed-oil-cake">Cottonseed oil cake <span aria-hidden="true">↗</span></a></div></div></article>
-    <article class="card"><img class="card-photo" src="/assets/copper.webp" alt="Illustrative close-up of bare copper wire" loading="lazy" width="960" height="350">
-      <div class="card-body"><h3>Copper scrap</h3><p>We’re seeking bare bright copper wire, stripped copper cable conductors and clean copper pipe or tube scrap for India.</p>
-        <a class="text-link" href="/products/copper-scrap">View copper buying requirements <span aria-hidden="true">↗</span></a></div></article>
+    <article class="story"><img class="story-photo" src="/assets/hulls.webp" alt="Cottonseed products" loading="lazy" width="960" height="350">
+      <div class="story-body"><h3>Cottonseed products</h3><p>We’re seeking cottonseed hulls and cottonseed oil cake for shipment to India.</p>
+        <div class="actions"><a class="text-link" href="/products/cottonseed-hulls">Cottonseed hulls <span aria-hidden="true">↗︎</span></a><a class="text-link" href="/products/cottonseed-oil-cake">Cottonseed oil cake <span aria-hidden="true">↗︎</span></a></div></div></article>
+    <article class="story"><img class="story-photo" src="/assets/copper.webp" alt="Illustrative close-up of bare copper wire" loading="lazy" width="960" height="350">
+      <div class="story-body"><h3>Copper scrap</h3><p>We’re seeking bare bright copper wire, stripped copper cable conductors and clean copper pipe or tube scrap for India.</p>
+        <a class="text-link" href="/products/copper-scrap">View copper buying requirements <span aria-hidden="true">↗︎</span></a></div></article>
   </div>
   </div></section>
   <section class="section white"><div class="wrap split">
     <figure><img class="feature-photo" src="/assets/rice.webp" alt="Indian Basmati rice" loading="lazy" width="900" height="600"></figure>
     <div class="copy"><p class="eyebrow">For buyers</p><h2>Indian agricultural exports</h2>
       <p>Explore Basmati and non-Basmati rice, sesame seeds, spices, pulses, feed ingredients and more. Share the grade, packing and destination you need for an FOB or CIF quotation.</p>
-      <div class="actions"><a class="button dark" href="/products">Browse products <span aria-hidden="true">↗</span></a><a class="text-link" href="/contact?type=export">Request a quote <span aria-hidden="true">↗</span></a></div>
+      <div class="actions"><a class="button dark" href="/products">Browse products <span aria-hidden="true">↗︎</span></a><a class="text-link" href="/contact?type=export">Request a quote <span aria-hidden="true">↗︎</span></a></div>
     </div>
   </div></section>
   <section class="section"><div class="wrap split">
     <div class="copy"><p class="eyebrow">Our office in Indore</p><h2>Meet the trade desk</h2>
       <p>Tradesmen was established in 2010 as part of the Ganeshwari group. Our Indore office is your point of contact for supplier offers, export enquiries and company documentation.</p>
-      <div class="actions"><a class="text-link" href="/operations">Our operations <span aria-hidden="true">↗</span></a><a class="text-link" href="/credentials">Company credentials <span aria-hidden="true">↗</span></a></div>
+      <div class="actions"><a class="text-link" href="/operations">Our operations <span aria-hidden="true">↗︎</span></a><a class="text-link" href="/credentials">Company credentials <span aria-hidden="true">↗︎</span></a></div>
     </div>
     <figure><img class="feature-photo" src="/assets/office.webp" alt="Tradesmen head office building in Indore" loading="lazy" width="900" height="600"><figcaption class="caption">Tradesmen head office in Indore, Madhya Pradesh</figcaption></figure>
   </div></section>
+  <section class="section wrap questions" aria-labelledby="questions-title">
+    <div class="copy"><p class="eyebrow">Trade enquiries</p><h2 id="questions-title">Before you enquire</h2></div>
+    <div><details><summary>What should I include in a quote request?</summary><p>Tell us the product, grade, quantity and packing you need. For delivery in India, include the city. For international shipments, include the country and destination port.</p><a class="text-link" href="/contact?type=export">Request a quote <span aria-hidden="true">↗︎</span></a></details><details><summary>How do I offer a product to Tradesmen?</summary><p>Share the origin, specifications, available quantity, price and dispatch location. Mention any test reports you can provide.</p><a class="text-link" href="/contact?type=supply">Send a supply offer <span aria-hidden="true">↗︎</span></a></details><details><summary>Can I ask about a product outside the catalogue?</summary><p>Yes. Enter the product name in your enquiry and describe the grade and quantity. Our trade desk will check whether we can help.</p><a class="text-link" href="/contact">Ask the trade desk <span aria-hidden="true">↗︎</span></a></details><details><summary>How can I verify company credentials?</summary><p>Request the registration documents your team needs. Our credentials page also links to the issuing organisations.</p><a class="text-link" href="/credentials">View credentials <span aria-hidden="true">↗︎</span></a></details></div>
+  </section>
   <section class="section compact dark-panel"><div class="wrap"><div><p class="eyebrow">Contact</p><h2>Talk to the Indore team</h2>
-    <p>Share a supply offer, request an export quotation or ask for company documents.</p></div><a class="button " href="/contact">Contact the trade desk <span aria-hidden="true">↗</span></a></div></section></main>
+    <p>Share a supply offer, request an export quotation or ask for company documents.</p></div><a class="button " href="/contact">Contact the trade desk <span aria-hidden="true">↗︎</span></a></div></section></main>
   <footer class="footer">
     <div class="wrap">
       <div class="footer-grid">

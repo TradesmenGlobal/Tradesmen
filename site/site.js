@@ -90,7 +90,7 @@ function supplyAction(product, variant) {
 }
 
 function arrow() {
-  return '<span aria-hidden="true">↗</span>';
+  return '<span aria-hidden="true">↗︎</span>';
 }
 
 function button(label, href, variant = '') {
@@ -114,11 +114,11 @@ function sourcingCards() {
   const cottonseed = sourcing['cottonseed-hulls'];
   const copper = sourcing['copper-scrap'];
   return `<div class="grid-2">
-    <article class="card"><img class="card-photo" src="${asset(cottonseed.image)}" alt="${cottonseed.alt}" loading="lazy" width="960" height="350">
-      <div class="card-body"><h3>Cottonseed products</h3><p>We’re seeking cottonseed hulls and cottonseed oil cake for shipment to India.</p>
+    <article class="story"><img class="story-photo" src="${asset(cottonseed.image)}" alt="${cottonseed.alt}" loading="lazy" width="960" height="350">
+      <div class="story-body"><h3>Cottonseed products</h3><p>We’re seeking cottonseed hulls and cottonseed oil cake for shipment to India.</p>
         <div class="actions">${textLink('Cottonseed hulls', productRoute('cottonseed-hulls'))}${textLink('Cottonseed oil cake', productRoute('cottonseed-oil-cake'))}</div></div></article>
-    <article class="card"><img class="card-photo" src="${asset(copper.image)}" alt="${copper.alt}" loading="lazy" width="960" height="350">
-      <div class="card-body"><h3>${copper.name}</h3><p>${copper.summary}</p>
+    <article class="story"><img class="story-photo" src="${asset(copper.image)}" alt="${copper.alt}" loading="lazy" width="960" height="350">
+      <div class="story-body"><h3>${copper.name}</h3><p>${copper.summary}</p>
         ${textLink('View copper buying requirements', productRoute('copper-scrap'))}</div></article>
   </div>`;
 }
@@ -127,17 +127,22 @@ function featuredProducts() {
   const featured = ['1121-steam-basmati-rice', 'coffee', 'sesame-seeds', 'black-pepper',
     'cottonseed-hulls', 'copper-scrap'];
   return `<section class="section featured-products" aria-labelledby="featured-title"><div class="wrap">
-    <div class="heading-row"><h2 id="featured-title">Featured products</h2>${textLink('View all products', productsRoute)}</div>
-    <div class="featured-controls" role="group" aria-label="Featured product controls">
-      <button type="button" data-rotation aria-controls="featured-track">Pause rotation</button>
-      <button type="button" data-step="-1" aria-label="Previous product" aria-controls="featured-track">←</button>
-      <button type="button" data-step="1" aria-label="Next product" aria-controls="featured-track">→</button>
+    <div class="heading-row">
+      <h2 id="featured-title">Featured products</h2>
+      <div class="featured-tools">
+        ${textLink('View all products', productsRoute)}
+        <div class="featured-controls" role="group" aria-label="Featured product controls">
+          <button type="button" data-rotation aria-controls="featured-track" aria-label="Pause rotation"></button>
+          <button type="button" data-step="-1" aria-label="Previous product" aria-controls="featured-track">←</button>
+          <button type="button" data-step="1" aria-label="Next product" aria-controls="featured-track">→</button>
+        </div>
+      </div>
     </div>
     <ul class="featured-track" id="featured-track">
       ${featured.map(slug => {
         const product = products.get(slug);
         return `<li class="featured-card"><a href="${productRoute(slug)}">
-          <img src="${asset(product.image || product.source?.image)}" alt="" loading="lazy" decoding="async" width="480" height="360">
+          <div class="featured-photo"><img src="${asset(product.image || product.source?.image)}" alt="" loading="lazy" decoding="async" width="480" height="360"></div>
           <span>${product.name} ${arrow()}</span>
         </a></li>`;
       }).join('')}
@@ -145,25 +150,101 @@ function featuredProducts() {
   </div></section>`;
 }
 
+function findProducts(term, category = 'All') {
+  const words = term.toLowerCase().trim().split(/\s+/);
+  return [...products.values()].filter(product => {
+    const searchable = (product.name + ' ' + product.category).toLowerCase();
+    return (category === 'All' || product.category === category) && words.every(word => searchable.includes(word));
+  }).sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category)
+    || a.name.localeCompare(b.name, 'en', { numeric: true }));
+}
+
+function productFinder() {
+  const shortcuts = ['Rice', 'Coffee', 'Spices', 'Metals'];
+  return `<section class="wrap finder" aria-label="Find a product">
+    <div class="finder-row">
+      <div class="finder-field">
+        <span class="magnifier" aria-hidden="true"></span>
+        <input id="find-product" type="search" autocomplete="off" aria-label="Search products" placeholder="Search all ${products.size} products" aria-controls="finder-results">
+        <a class="finder-go" href="${productsRoute}" aria-label="View search results">→</a>
+      </div>
+      <div class="shortcuts">${shortcuts.map(group => `<a href="${productsRoute}?group=${encodeURIComponent(group)}">${group}</a>`).join('')}</div>
+    </div>
+    <div class="finder-results" id="finder-results" hidden>
+      <p role="status"></p>
+      <div class="matches"></div>
+      <a class="text-link" href="${productsRoute}">See all results ${arrow()}</a>
+    </div>
+  </section>`;
+}
+
+function setUpFinder() {
+  const input = main.querySelector('#find-product');
+  const results = main.querySelector('#finder-results');
+  const destination = main.querySelector('.finder-go');
+  const allResults = results.querySelector('.text-link');
+  function update() {
+    const term = input.value.trim();
+    destination.href = term ? productsRoute + '?q=' + encodeURIComponent(term) : productsRoute;
+    results.hidden = !term;
+    if (!term) return;
+    const matches = findProducts(term);
+    results.querySelector('p').textContent = matches.length
+      ? `${matches.length} ${matches.length === 1 ? 'product' : 'products'} found`
+      : 'No matching products. Try a different name or ask our trade desk.';
+    results.querySelector('.matches').innerHTML = matches.slice(0, 4).map(product =>
+      `<a href="${productRoute(product.slug)}">${catalogueThumbnail(product)}<span>${product.name}</span>${arrow()}</a>`
+    ).join('');
+    allResults.href = matches.length ? destination.getAttribute('href') : '/contact';
+    allResults.innerHTML = (matches.length ? 'See all results ' : 'Ask the trade desk ') + arrow();
+  }
+  input.addEventListener('input', update);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      destination.click();
+    }
+    if (event.key === 'Escape') {
+      input.value = '';
+      update();
+    }
+  });
+}
+
+function tradeQuestions() {
+  const questions = [
+    ['What should I include in a quote request?', 'Tell us the product, grade, quantity and packing you need. For delivery in India, include the city. For international shipments, include the country and destination port.', 'Request a quote', '/contact?type=export'],
+    ['How do I offer a product to Tradesmen?', 'Share the origin, specifications, available quantity, price and dispatch location. Mention any test reports you can provide.', 'Send a supply offer', '/contact?type=supply'],
+    ['Can I ask about a product outside the catalogue?', 'Yes. Enter the product name in your enquiry and describe the grade and quantity. Our trade desk will check whether we can help.', 'Ask the trade desk', '/contact'],
+    ['How can I verify company credentials?', 'Request the registration documents your team needs. Our credentials page also links to the issuing organisations.', 'View credentials', '/credentials']
+  ];
+  return `<section class="section wrap questions" aria-labelledby="questions-title">
+    <div class="copy"><p class="eyebrow">Trade enquiries</p><h2 id="questions-title">Before you enquire</h2></div>
+    <div>${questions.map(([question, answer, label, href]) =>
+      `<details><summary>${question}</summary><p>${answer}</p>${textLink(label, href)}</details>`
+    ).join('')}</div>
+  </section>`;
+}
+
 function home() {
   return `<section class="hero" aria-label="Tradesmen Global">
-    <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-source="${heroVideo}"></video>
     <div class="wrap hero-inner">
-      <p class="eyebrow">International commodity trading</p>
-      <h1>We source for India.<br><span>We export from India.</span></h1>
-      <p class="intro">From our trade desk in Indore, we buy commodities for the Indian market and supply Indian agricultural products to overseas buyers.</p>
-      <div class="actions">${button('Browse products', productsRoute)}${button('Contact the trade desk', '/contact', 'ghost')}</div>
-      <div class="hero-media">
-        <span class="photo-note">Illustrative port photograph</span>
-        <button class="motion-control" type="button">Play video</button>
+      <div class="hero-copy">
+        <p class="eyebrow">International commodity trading</p>
+        <h1>We source for India.<br><span>We export from India.</span></h1>
+        <p class="intro">Based in Indore, we source commodities for the Indian market and supply Indian agricultural products to buyers overseas.</p>
+        <div class="actions">${button('Browse products', productsRoute)}${textLink('Contact the trade desk', '/contact')}</div>
       </div>
+      <figure class="hero-visual">
+        <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-source="${heroVideo}"></video>
+        <figcaption class="hero-media">
+          <span class="photo-note">Illustrative port photograph</span>
+          <button class="motion-control" type="button">Play video</button>
+        </figcaption>
+      </figure>
     </div>
   </section>
-  <div class="trade-bar"><div class="wrap">
-    <div class="trade-bit"><span class="symbol" aria-hidden="true">◎</span><div><strong>Indore trade desk</strong><small>Established 2010</small></div></div>
-    <div class="trade-bit"><span class="symbol" aria-hidden="true">↙</span><div><strong>Imports into India</strong><small>Supplier enquiries</small></div></div>
-    <div class="trade-bit"><span class="symbol" aria-hidden="true">↗</span><div><strong>Exports from India</strong><small>FOB and CIF quotations</small></div></div>
-  </div></div>
+  ${productFinder()}
   ${featuredProducts()}
   <section class="section"><div class="wrap">
     <div class="heading-row"><div><p class="eyebrow">For suppliers</p><h2>What we’re looking to buy</h2></div>${textLink('Browse products', productsRoute)}</div>
@@ -183,6 +264,7 @@ function home() {
     </div>
     <figure><img class="feature-photo" src="${asset('office')}" alt="Tradesmen head office building in Indore" loading="lazy" width="900" height="600"><figcaption class="caption">Tradesmen head office in Indore, Madhya Pradesh</figcaption></figure>
   </div></section>
+  ${tradeQuestions()}
   ${contactBand()}`;
 }
 
@@ -205,7 +287,7 @@ function setUpHero() {
   }
   video.addEventListener('playing', () => {
     video.classList.add('is-visible');
-    note.textContent = production ? 'Trade and logistics footage' : 'From the current Tradesmen homepage';
+    note.textContent = 'Trade and logistics footage';
     button.textContent = 'Pause video';
   });
   video.addEventListener('pause', () => {
@@ -261,7 +343,8 @@ function setUpFeaturedProducts() {
 
   function setRotation(enabled) {
     rotating = enabled;
-    toggle.textContent = enabled ? 'Pause rotation' : 'Play rotation';
+    toggle.setAttribute('aria-label', enabled ? 'Pause rotation' : 'Play rotation');
+    toggle.classList.toggle('playing', enabled);
     if (!enabled) stopTween();
   }
 
@@ -328,6 +411,7 @@ function setUpFeaturedProducts() {
 
 function setUpHome() {
   setUpHero();
+  setUpFinder();
   return setUpFeaturedProducts();
 }
 
@@ -371,10 +455,19 @@ function productPage(product, query) {
   const buyButton = buyAction(product, forSale ? 'dark' : 'outline');
   const supplyButton = supplyAction(product, source ? '' : 'outline');
   const actions = enquiryFirst ? supplyButton + buyButton : buyButton + supplyButton;
-  return pageHead(category, name, summary, productsRoute, actions, photo) +
+  const catalogueLink = catalogueRoute(query.get('q'), query.get('group'), query.get('view'));
+  return pageHead(category, name, summary, catalogueLink, actions, photo) +
     `<section class="section compact"><div class="wrap">
       <div class="product-panels grid-2">${panels.join('')}</div>
     </div></section>`;
+}
+
+function catalogueRoute(term, group, view) {
+  const filters = new URLSearchParams();
+  if (term) filters.set('q', term);
+  if (group && group !== 'All' && categories.includes(group)) filters.set('group', group);
+  if (view === 'grid') filters.set('view', 'grid');
+  return productsRoute + (filters.size ? '?' + filters : '');
 }
 
 function cataloguePage() {
@@ -382,11 +475,18 @@ function cataloguePage() {
     `<section class="section compact"><div class="wrap">
       <div class="catalogue-toolbar">
         <label class="search" for="search"><span>Search products</span><input id="search" type="search" placeholder="e.g. Basmati, cottonseed, copper"></label>
+        <label class="category-select">Category<select id="category-filter">${categories.map(group =>
+          `<option value="${group}">${group === 'All' ? 'All categories' : group}</option>`
+        ).join('')}</select></label>
+        <div class="view-choice" role="group" aria-label="Catalogue layout">
+          <button type="button" data-view="list" aria-label="List view" aria-pressed="true"></button>
+          <button type="button" data-view="grid" aria-label="Grid view" aria-pressed="false"></button>
+        </div>
       </div>
-      <div class="catalogue-controls" role="group" aria-label="Product category">
-        ${categories.map(group => `<button class="filter" type="button" data-category="${group}" aria-pressed="false">${group === 'All' ? 'All categories' : group}</button>`).join('')}
+      <div class="catalogue-summary">
+        <p class="count" id="result-count" aria-live="polite"></p>
+        <button type="button" id="reset-products" hidden>Clear filters</button>
       </div>
-      <p class="count" id="result-count" aria-live="polite"></p>
       <div class="results" id="results"></div>
     </div></section>${contactBand()}`;
 }
@@ -401,27 +501,28 @@ function catalogueThumbnail(product) {
 
 function setUpCatalogue(query) {
   const search = document.querySelector('#search');
-  const groupButtons = [...document.querySelectorAll('[data-category]')];
+  const category = main.querySelector('#category-filter');
+  const layouts = main.querySelectorAll('[data-view]');
+  const reset = main.querySelector('#reset-products');
   const results = document.querySelector('#results');
   const count = document.querySelector('#result-count');
-  let group = categories.find(item => item.toLowerCase() === query.get('group')?.toLowerCase()) || 'All';
+  let layout = query.get('view') === 'grid' ? 'grid' : 'list';
+  category.value = categories.find(item => item.toLowerCase() === query.get('group')?.toLowerCase()) || 'All';
   search.value = query.get('q') || '';
-  const sorted = [...products.values()].sort((a, b) =>
-    categories.indexOf(a.category) - categories.indexOf(b.category) || a.name.localeCompare(b.name, 'en', { numeric: true }));
 
   function filter() {
-    const terms = search.value.trim().toLowerCase().split(/\s+/);
-    const matches = sorted.filter(item => (group === 'All' || item.category === group) &&
-      terms.every(term => (item.name + ' ' + item.category).toLowerCase().includes(term)));
-    groupButtons.forEach(item => {
-      item.setAttribute('aria-pressed', item.dataset.category === group);
-    });
+    const matches = findProducts(search.value, category.value);
+    const url = catalogueRoute(search.value.trim(), category.value, layout);
+    const suffix = url.slice(productsRoute.length);
+    reset.hidden = !search.value && category.value === 'All';
+    results.classList.toggle('gallery', layout === 'grid');
+    layouts.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.view === layout)));
     count.textContent = `${matches.length} ${matches.length === 1 ? 'product' : 'products'}`;
     results.innerHTML = matches.map(product => `<article class="result">
-      <div class="product-label">
+      <a class="product-label" href="${productRoute(product.slug)}${suffix}">
         ${catalogueThumbnail(product)}
-        <div><h2><a href="${productRoute(product.slug)}">${product.name}</a></h2><p class="category">${product.category}</p></div>
-      </div>
+        <div><h2>${product.name}</h2><p class="category" aria-hidden="true">${product.category}</p></div>
+      </a>
       <div class="actions">
         ${buyAction(product, product.forSale ? 'small dark' : 'small outline')}
         ${supplyAction(product, product.source ? 'small' : 'small outline')}
@@ -429,10 +530,22 @@ function setUpCatalogue(query) {
     </article>`).join('') || '<p class="note">No products match. Try a different name or clear a filter.</p>';
   }
 
-  search.addEventListener('input', filter);
-  groupButtons.forEach(item => item.addEventListener('click', () => {
-    group = item.dataset.category;
+  function updateCatalogue() {
+    const url = catalogueRoute(search.value.trim(), category.value, layout);
+    if (!previewRoot) history.replaceState(null, '', url);
     filter();
+  }
+  search.addEventListener('input', updateCatalogue);
+  category.addEventListener('change', updateCatalogue);
+  reset.addEventListener('click', () => {
+    search.value = '';
+    category.value = 'All';
+    updateCatalogue();
+    search.focus();
+  });
+  layouts.forEach(item => item.addEventListener('click', () => {
+    layout = item.dataset.view;
+    updateCatalogue();
   }));
   filter();
 }
@@ -446,7 +559,7 @@ function operations() {
   ];
   return pageHead('Our Operations', 'How we handle trade', 'From the Indore trade desk to warehousing and container shipment coordination.') +
     `<section class="section compact"><div class="wrap grid-2">${photos.map(([image, title, description]) =>
-      `<article class="card"><img class="card-photo" src="${asset(image)}" alt="${title}" width="900" height="360" loading="lazy"><div class="card-body"><h3>${title}</h3><p>${description}</p></div></article>`
+      `<article class="story"><img class="story-photo" src="${asset(image)}" alt="${title}" width="900" height="360" loading="lazy"><div class="story-body"><h3>${title}</h3><p>${description}</p></div></article>`
     ).join('')}</div></section>${contactBand()}`;
 }
 
@@ -483,7 +596,7 @@ function credentials() {
   ];
   return pageHead('Company credentials', 'Verify who you’re trading with', 'Ask the Indore trade desk for the full legal entity name and documents relevant to your enquiry.') +
     `<section class="section compact"><div class="wrap"><div class="grid-3">
-      ${issuers.map(([issuer, title, description, href]) => `<article class="card"><div class="card-body"><p class="eyebrow">${issuer}</p><h3>${title}</h3><p>${description}</p>${textLink('Visit ' + issuer, href)}</div></article>`).join('')}
+      ${issuers.map(([issuer, title, description, href]) => `<article class="story"><div class="story-body"><p class="eyebrow">${issuer}</p><h3>${title}</h3><p>${description}</p>${textLink('Visit ' + issuer, href)}</div></article>`).join('')}
     </div>${production ? '' : '<p class="note">Private preview. Confirm the registered entity and supporting documents before publishing details here.</p>'}</div></section>
     <section class="section compact dark-panel"><div class="wrap"><div><p class="eyebrow">Trade desk</p><h2>Request company documents</h2><p>Tell us which documents your onboarding team needs.</p></div>${button('Prepare a document request', '/contact?type=documents')}</div></section>`;
 }
@@ -680,6 +793,14 @@ function closeMenu() {
 }
 
 let cleanUpPage;
+const clockDisplay = document.querySelector('#indore-time');
+const indoreClock = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
+function updateClock() {
+  clockDisplay.textContent = indoreClock.format(new Date()) + ' IST';
+}
+updateClock();
+window.setInterval(updateClock, 30000);
+
 function renderPage(focus = false) {
   const browserPath = production ? location.pathname.replace(/\/$/, '') + location.search : location.hash.slice(1);
   let [path, search] = (previewRoot ? previewPath : browserPath || '/').split('?');
