@@ -624,5 +624,53 @@ const catalogue = [
       "Moisture",
       "Packing"
     ]
+  },
+  {
+    "name": "Tyre Scrap",
+    "category": "Rubber Scrap",
+    "forSale": false,
+    "searchTerms": "tire scrap tyer scrap waste tyres waste tires",
+    "fields": [
+      "Whole, cut or shredded",
+      "Size or shred grade",
+      "Steel and textile content",
+      "Packing"
+    ]
+  },
+  {
+    "name": "Rice Husk",
+    "category": "Agricultural Residues",
+    "forSale": false,
+    "searchTerms": "rice hulls agriculture waste agricultural waste agri waste",
+    "fields": [
+      "Loose or densified",
+      "Moisture",
+      "Ash content",
+      "Foreign matter"
+    ]
+  },
+  {
+    "name": "Wheat Husk",
+    "category": "Agricultural Residues",
+    "forSale": false,
+    "searchTerms": "wheat hulls wheat chaff agriculture waste agricultural waste agri waste",
+    "fields": [
+      "Moisture",
+      "Bulk density",
+      "Foreign matter",
+      "Packing"
+    ]
+  },
+  {
+    "name": "Maize Cobs",
+    "category": "Agricultural Residues",
+    "forSale": false,
+    "searchTerms": "corn cobs maize cob agriculture waste agricultural waste agri waste",
+    "fields": [
+      "Whole or crushed",
+      "Moisture",
+      "Particle size when crushed",
+      "Packing"
+    ]
   }
 ];
