@@ -116,6 +116,7 @@ const catalogue = [
   {
     "name": "1121 steam Basmati rice",
     "category": "Rice",
+    "summary": "Enquire about 1121 steam Basmati rice for import or wholesale. Share your required grain length, broken percentage, packing and delivery destination.",
     "fields": [
       "Avg grain length",
       "Moisture",
@@ -409,6 +410,7 @@ const catalogue = [
   {
     "name": "Black pepper",
     "category": "Spices",
+    "summary": "Discuss bulk black pepper with the Indore trade desk. Include the grade, moisture limit, quantity, pack size and destination in your enquiry.",
     "fields": [
       "Bulk density",
       "Moisture",
@@ -442,6 +444,7 @@ const catalogue = [
   {
     "name": "Red chillies",
     "category": "Spices",
+    "summary": "Enquire about red chillies by variety, heat level and packing. Specify the form you need, your order quantity and delivery destination.",
     "fields": [
       "Heat (SHU)",
       "Moisture",
@@ -562,6 +565,7 @@ const catalogue = [
   {
     "name": "Corn DDGS",
     "category": "Animal feed",
+    "summary": "Enquire about corn DDGS for animal feed. Share the protein, fat and moisture specifications you need, along with quantity and delivery destination.",
     "fields": [
       "Protein",
       "Fat",
@@ -608,6 +612,7 @@ const catalogue = [
     "name": "Coffee",
     "category": "Coffee",
     "forSale": false,
+    "summary": "Enquire about buying or supplying green, roasted or ground coffee. Include the origin, variety, grade and packing so our team can check availability.",
     "fields": [
       "Coffee variety",
       "Green, roasted or ground",
@@ -618,6 +623,7 @@ const catalogue = [
   {
     "name": "Sesame seeds",
     "category": "Seeds",
+    "summary": "Enquire about natural or hulled sesame seeds. Share your target purity, moisture level, pack size, quantity and delivery destination.",
     "fields": [
       "Hulled or natural",
       "Purity",
@@ -629,6 +635,7 @@ const catalogue = [
     "name": "Tyre Scrap",
     "category": "Rubber Scrap",
     "forSale": false,
+    "summary": "Enquire about whole, cut or shredded tyre scrap. Include the size or shred grade, steel and textile content, quantity and dispatch or delivery location.",
     "searchTerms": "tire scrap tyer scrap waste tyres waste tires",
     "fields": [
       "Whole, cut or shredded",
@@ -641,6 +648,7 @@ const catalogue = [
     "name": "Rice Husk",
     "category": "Agricultural Residues",
     "forSale": false,
+    "summary": "Enquire about loose or densified rice husk (rice hulls). Include the moisture and ash limits, packing, quantity and dispatch or delivery location.",
     "searchTerms": "rice hulls agriculture waste agricultural waste agri waste",
     "fields": [
       "Loose or densified",
@@ -653,6 +661,7 @@ const catalogue = [
     "name": "Wheat Husk",
     "category": "Agricultural Residues",
     "forSale": false,
+    "summary": "Enquire about bulk wheat husk. Share the moisture level, bulk density, foreign matter limits and packing so our trade desk can review your requirements.",
     "searchTerms": "wheat hulls wheat chaff agriculture waste agricultural waste agri waste",
     "fields": [
       "Moisture",
@@ -665,6 +674,7 @@ const catalogue = [
     "name": "Maize Cobs",
     "category": "Agricultural Residues",
     "forSale": false,
+    "summary": "Enquire about whole or crushed maize cobs (corn cobs). Include the moisture level, particle size if crushed, packing and quantity in your enquiry.",
     "searchTerms": "corn cobs maize cob agriculture waste agricultural waste agri waste",
     "fields": [
       "Whole or crushed",

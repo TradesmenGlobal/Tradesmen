@@ -11,7 +11,13 @@ const imageAssets = {};
 const heroVideo = '/assets/homepage-video.mp4';
 const previewRoot = document.getElementById('tradesmen-preview');
 let previewPath = '/';
-const productsRoute = '/products';
+const productsRoute = pageHref('/products');
+
+function pageHref(route) {
+  if (!production) return '#' + route;
+  const [path, query] = route.split('?');
+  return (path.endsWith('/') ? path : path + '/') + (query ? '?' + query : '');
+}
 
 function asset(name) {
   return imageAssets[name] || '/assets/' + name + '.webp';
@@ -78,11 +84,11 @@ for (const [slug, alt] of Object.entries(illustrativePhotos)) {
 }
 
 function productRoute(slug) {
-  return productsRoute + '/' + slug;
+  return pageHref('/products/' + slug);
 }
 
 function enquiryRoute(product, type) {
-  return '/contact?type=' + type + '&product=' + encodeURIComponent(product.name);
+  return pageHref('/contact?type=' + type + '&product=' + encodeURIComponent(product.name));
 }
 
 function buyAction(product, variant) {
@@ -199,7 +205,7 @@ function setUpFinder() {
     results.querySelector('.matches').innerHTML = matches.slice(0, 4).map(product =>
       `<a href="${productRoute(product.slug)}">${catalogueThumbnail(product)}<span>${product.name}</span>${arrow()}</a>`
     ).join('');
-    allResults.href = matches.length ? destination.getAttribute('href') : '/contact';
+    allResults.href = matches.length ? destination.getAttribute('href') : pageHref('/contact');
     allResults.innerHTML = (matches.length ? 'See all results ' : 'Ask the trade desk ') + arrow();
   }
   input.addEventListener('input', update);
@@ -217,10 +223,10 @@ function setUpFinder() {
 
 function tradeQuestions() {
   const questions = [
-    ['What should I include in a quote request?', 'Tell us the product, grade, quantity and packing you need. For delivery in India, include the city. For international shipments, include the country and destination port.', 'Request a quote', '/contact?type=export'],
-    ['How do I offer a product to Tradesmen?', 'Share the origin, specifications, available quantity, price and dispatch location. Mention any test reports you can provide.', 'Send a supply offer', '/contact?type=supply'],
-    ['Can I ask about a product outside the catalogue?', 'Yes. Enter the product name in your enquiry and describe the grade and quantity. Our trade desk will check whether we can help.', 'Ask the trade desk', '/contact'],
-    ['How can I verify company credentials?', 'Request the registration documents your team needs. Our credentials page also links to the issuing organisations.', 'View credentials', '/credentials']
+    ['What should I include in a quote request?', 'Tell us the product, grade, quantity and packing you need. For delivery in India, include the city. For international shipments, include the country and destination port.', 'Request a quote', pageHref('/contact?type=export')],
+    ['How do I offer a product to Tradesmen?', 'Share the origin, specifications, available quantity, price and dispatch location. Mention any test reports you can provide.', 'Send a supply offer', pageHref('/contact?type=supply')],
+    ['Can I ask about a product outside the catalogue?', 'Yes. Enter the product name in your enquiry and describe the grade and quantity. Our trade desk will check whether we can help.', 'Ask the trade desk', pageHref('/contact')],
+    ['How can I verify company credentials?', 'Request the registration documents your team needs. Our credentials page also links to the issuing organisations.', 'View credentials', pageHref('/credentials')]
   ];
   return `<section class="section wrap questions" aria-labelledby="questions-title">
     <div class="copy"><p class="eyebrow">Trade enquiries</p><h2 id="questions-title">Before you enquire</h2></div>
@@ -237,7 +243,7 @@ function home() {
         <p class="eyebrow">International commodity trading</p>
         <h1>We source for India.<br><span>We export from India.</span></h1>
         <p class="intro">Based in Indore, we source commodities for the Indian market and supply Indian agricultural products to buyers overseas.</p>
-        <div class="actions">${button('Browse products', productsRoute)}${textLink('Contact the trade desk', '/contact')}</div>
+        <div class="actions">${button('Browse products', productsRoute)}${textLink('Contact the trade desk', pageHref('/contact'))}</div>
       </div>
       <figure class="hero-visual">
         <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-source="${heroVideo}"></video>
@@ -258,13 +264,13 @@ function home() {
     <figure><img class="feature-photo" src="${asset('rice')}" alt="Indian Basmati rice" loading="lazy" width="900" height="600"></figure>
     <div class="copy"><p class="eyebrow">For buyers</p><h2>Indian agricultural exports</h2>
       <p>Explore Basmati and non-Basmati rice, sesame seeds, spices, pulses, feed ingredients and more. Share the grade, packing and destination you need for an FOB or CIF quotation.</p>
-      <div class="actions">${button('Browse products', productsRoute, 'dark')}${textLink('Request a quote', '/contact?type=export')}</div>
+      <div class="actions">${button('Browse products', productsRoute, 'dark')}${textLink('Request a quote', pageHref('/contact?type=export'))}</div>
     </div>
   </div></section>
   <section class="section"><div class="wrap split">
     <div class="copy"><p class="eyebrow">Our office in Indore</p><h2>Meet the trade desk</h2>
       <p>Tradesmen was established in 2010 as part of the Ganeshwari group. Our Indore office is your point of contact for supplier offers, export enquiries and company documentation.</p>
-      <div class="actions">${textLink('Our operations', '/operations')}${textLink('Company credentials', '/credentials')}</div>
+      <div class="actions">${textLink('Our operations', pageHref('/operations'))}${textLink('Company credentials', pageHref('/credentials'))}</div>
     </div>
     <figure><img class="feature-photo" src="${asset('office')}" alt="Tradesmen head office building in Indore" loading="lazy" width="900" height="600"><figcaption class="caption">Tradesmen head office in Indore, Madhya Pradesh</figcaption></figure>
   </div></section>
@@ -421,7 +427,7 @@ function setUpHome() {
 
 function contactBand() {
   return `<section class="section compact dark-panel"><div class="wrap"><div><p class="eyebrow">Contact</p><h2>Talk to the Indore team</h2>
-    <p>Share a supply offer, request an export quotation or ask for company documents.</p></div>${button('Contact the trade desk', '/contact')}</div></section>`;
+    <p>Share a supply offer, request an export quotation or ask for company documents.</p></div>${button('Contact the trade desk', pageHref('/contact'))}</div></section>`;
 }
 
 function quotePanel(product) {
@@ -450,7 +456,7 @@ function productPage(product, query) {
   const { source, name, category, forSale } = product;
   const context = query.get('trade');
   const enquiryFirst = source && (context === 'supply' || !forSale);
-  const summary = source?.summary || 'Contact the Indore trade desk about buying or supplying this product in India or internationally.';
+  const summary = productDescription(product);
   const image = product.image || source?.image;
   const caption = product.illustration || source?.illustration;
   const photo = image ? `<figure class="product-photo"><img src="${asset(image)}" alt="${product.alt || source?.alt || name}" width="480" height="360">
@@ -472,6 +478,13 @@ function catalogueRoute(term, group, view) {
   if (group && group !== 'All' && categories.includes(group)) filters.set('group', group);
   if (view === 'grid') filters.set('view', 'grid');
   return productsRoute + (filters.size ? '?' + filters : '');
+}
+
+function productDescription(product) {
+  if (product.summary || product.source?.summary) return product.summary || product.source.summary;
+  const details = (product.fields.length ? product.fields.slice(0, 2) : ['Grade', 'Packing'])
+    .map(field => field.toLowerCase()).join(' and ');
+  return `Enquire about ${product.name} for domestic or international trade. Share the ${details} you need, plus your quantity and destination.`;
 }
 
 function cataloguePage() {
@@ -572,7 +585,7 @@ function about() {
     `<section class="section compact"><div class="wrap split">
       <div class="copy"><p class="eyebrow">The Ganeshwari group</p><h2>From Indore to international trade</h2>
         <p>The group grew from a homeware shop into a family business with interests in construction, distribution, trade and hydroponics.</p>
-      <div class="actions">${previewRoot ? button('View company profile', '/company-profile', 'dark') : `<a class="button dark" href="${profileLink}" download="tradesmen-company-profile.pdf">Download company profile ↓</a>`}${textLink('View credentials', '/credentials')}</div>
+      <div class="actions">${previewRoot ? button('View company profile', pageHref('/company-profile'), 'dark') : `<a class="button dark" href="${profileLink}" download="tradesmen-company-profile.pdf">Download company profile ↓</a>`}${textLink('View credentials', pageHref('/credentials'))}</div>
       </div>
       <ol class="timeline"><li><strong>1980</strong> Ganeshwari begins in Indore</li><li><strong>1992</strong> The group enters infrastructure</li><li><strong>2004</strong> The group expands into distribution</li><li><strong>2010</strong> Tradesmen is established</li><li><strong>2019</strong> GreenOcean hydroponics begins</li></ol>
     </div></section>
@@ -602,7 +615,7 @@ function credentials() {
     `<section class="section compact"><div class="wrap"><div class="grid-3">
       ${issuers.map(([issuer, title, description, href]) => `<article class="story"><div class="story-body"><p class="eyebrow">${issuer}</p><h3>${title}</h3><p>${description}</p>${textLink('Visit ' + issuer, href)}</div></article>`).join('')}
     </div>${production ? '' : '<p class="note">Private preview. Confirm the registered entity and supporting documents before publishing details here.</p>'}</div></section>
-    <section class="section compact dark-panel"><div class="wrap"><div><p class="eyebrow">Trade desk</p><h2>Request company documents</h2><p>Tell us which documents your onboarding team needs.</p></div>${button('Prepare a document request', '/contact?type=documents')}</div></section>`;
+    <section class="section compact dark-panel"><div class="wrap"><div><p class="eyebrow">Trade desk</p><h2>Request company documents</h2><p>Tell us which documents your onboarding team needs.</p></div>${button('Prepare a document request', pageHref('/contact?type=documents'))}</div></section>`;
 }
 
 const enquiryTypes = {
@@ -772,8 +785,8 @@ function setUpContact(query) {
 }
 
 const pages = {
-  '/': { title: 'International Commodity Trading', render: home, setUp: setUpHome },
-  '/products': { title: 'Products', render: cataloguePage, setUp: setUpCatalogue },
+  '/': { title: 'Commodity Sourcing and Agricultural Exports from India', render: home, setUp: setUpHome },
+  '/products': { title: 'Commodity Products and Trade Enquiries', render: cataloguePage, setUp: setUpCatalogue },
   '/operations': { title: 'Trade Operations', render: operations },
   '/about': { title: 'About Tradesmen', render: about },
   '/company-profile': { title: 'Company Profile', render: companyProfile },
@@ -781,7 +794,13 @@ const pages = {
   '/contact': { title: 'Contact the Trade Desk', render: contact, setUp: setUpContact }
 };
 for (const product of products.values()) {
-  pages['/products/' + product.slug] = { title: product.name, render: query => productPage(product, query) };
+  pages['/products/' + product.slug] = {
+    title: product.name,
+    description: productDescription(product),
+    photo: product.image || product.source?.image,
+    photoAlt: product.alt || product.source?.alt || product.name,
+    render: query => productPage(product, query)
+  };
 }
 
 const priorRoutes = {
@@ -828,9 +847,9 @@ function renderPage(focus = false) {
   closeMenu();
   if (!previewRoot) document.title = `${page?.title || 'Page not found'} | Tradesmen Global`;
   main.innerHTML = page ? page.render(query) : pageHead('Tradesmen Global', 'Page not found', 'Use the navigation above or return to the homepage.') +
-    `<section class="section compact"><div class="wrap">${button('Back to homepage', '/')}</div></section>`;
+    `<section class="section compact"><div class="wrap">${button('Back to homepage', pageHref('/'))}</div></section>`;
   navigation.querySelectorAll('a').forEach(anchor => {
-    const linkPath = production ? anchor.getAttribute('href') : anchor.getAttribute('href').slice(1);
+    const linkPath = anchor.getAttribute('href').replace(/^#/, '').replace(/\/$/, '');
     if (path === linkPath || path.startsWith(linkPath + '/')) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
   });
@@ -861,7 +880,7 @@ document.querySelector('.skip').addEventListener('click', event => {
 });
 if (previewRoot) {
   previewRoot.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="/"]');
+    const link = event.target.closest('a[href^="#/"]');
     if (!link) return;
     event.preventDefault();
     previewPath = link.getAttribute('href').slice(1);
@@ -871,7 +890,7 @@ if (previewRoot) {
   window.addEventListener('hashchange', () => renderPage(true));
 }
 if (production && location.pathname === '/' && location.hash === '#certificates') {
-  location.replace('/credentials');
+  location.replace(pageHref('/credentials'));
 } else {
   renderPage();
 }
