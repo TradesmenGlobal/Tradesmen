@@ -49,7 +49,7 @@ const sourcing = {
   }
 };
 
-const categories = ['All', 'Rice', 'Coffee', 'Seeds', 'Spices', 'Pulses', 'Grains & sugar', 'Fruit', 'Vegetables', 'Animal feed', 'Cotton', 'Dairy', 'Specialty produce', 'Metals'];
+const categories = ['All', 'Rice', 'Coffee', 'Seeds', 'Spices', 'Pulses', 'Grains & sugar', 'Fruit', 'Vegetables', 'Animal feed', 'Cotton', 'Dairy', 'Specialty produce', 'Agricultural Residues', 'Metals', 'Rubber Scrap'];
 const products = new Map();
 function productSlug(name) {
   return name.toLowerCase().replace(/%/g, ' percent ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -67,7 +67,11 @@ const illustrativePhotos = {
   'cottonseed-oil-cake': 'Pieces of pressed cottonseed oil cake',
   'urad-daal': 'Split, dehusked urad daal',
   'cottonseed-hulls': 'Loose cottonseed hulls with attached fibres',
-  'corn-ddgs': 'Coarse golden-brown corn distillers grains'
+  'corn-ddgs': 'Coarse golden-brown corn distillers grains',
+  'tyre-scrap': 'Cut sections of worn rubber tyres',
+  'rice-husk': 'Dry golden rice husks in a metal scoop',
+  'wheat-husk': 'Dry wheat husks and chaff in a metal scoop',
+  'maize-cobs': 'Dry shelled maize cobs'
 };
 for (const [slug, alt] of Object.entries(illustrativePhotos)) {
   Object.assign(products.get(slug), {image: 'products/' + slug, alt, illustration: 'Illustrative product image'});
@@ -153,7 +157,7 @@ function featuredProducts() {
 function findProducts(term, category = 'All') {
   const words = term.toLowerCase().trim().split(/\s+/);
   return [...products.values()].filter(product => {
-    const searchable = (product.name + ' ' + product.category).toLowerCase();
+    const searchable = [product.name, product.category, product.searchTerms].join(' ').toLowerCase();
     return (category === 'All' || product.category === category) && words.every(word => searchable.includes(word));
   }).sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category)
     || a.name.localeCompare(b.name, 'en', { numeric: true }));
